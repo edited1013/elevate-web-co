@@ -40,13 +40,17 @@
   </script>
 
   <style>
-    /* Strict horizontal overflow & overscroll boundary lock while allowing smooth vertical scrolling */
-    html, body {
+    /* Normal document scrolling with horizontal overflow clipped & overscroll bounce disabled */
+    html {
+      overflow-x: clip;
+      overscroll-behavior: none;
+      background-color: #faf7f2;
+    }
+
+    body {
       max-width: 100%;
-      overflow-x: hidden;
-      overflow-y: auto;
-      overscroll-behavior-y: none;
-      overscroll-behavior-x: none;
+      overflow-x: clip;
+      overscroll-behavior: none;
       background-color: #faf7f2;
       color: #241e1a;
       font-family: 'Plus Jakarta Sans', sans-serif;
@@ -221,7 +225,7 @@
             <text x="8" y="42" font-family="'Playfair Display', Georgia, serif" font-style="italic" font-weight="900" font-size="37" fill="#144728">Lena’s</text>
             <text x="34" y="76" font-family="'Playfair Display', Georgia, serif" font-style="italic" font-weight="900" font-size="37" fill="#144728">Pizza</text>
 
-            <!-- Retro Cartoon Pizza Chef Mascot holding steaming pizza tray (from image_26a821.jpg) -->
+            <!-- Retro Cartoon Pizza Chef Mascot holding steaming pizza tray -->
             <g transform="translate(158, 6)">
               <!-- White outline silhouette -->
               <path d="M22 14 C16 14 14 20 18 24 C14 27 14 34 19 36 L14 62 L23 64 L22 76 L31 76 L32 64 L41 63 L43 74 L51 71 L47 60 C52 54 53 42 49 34 L68 29 C73 28 74 23 68 22 L47 25 C46 21 43 18 39 17 C42 12 38 6 31 6 C25 6 21 10 22 14 Z" fill="#ffffff" stroke="#ffffff" stroke-width="4" stroke-linejoin="round"/>
@@ -330,7 +334,7 @@
               Lena’s
               <span class="block sm:pl-14 mt-1">Pizza</span>
             </h1>
-            <!-- Signature curved green & white swoosh under Lena's Pizza (replacing red/green) -->
+            <!-- Signature curved green & white swoosh under Lena's Pizza -->
             <svg class="w-56 sm:w-64 h-5 mx-auto md:mx-0 mt-1" viewBox="0 0 260 22" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
               <path d="M4 16 C65 4, 130 4, 185 11 C130 9, 68 11, 4 16 Z" fill="#247344"/>
               <path d="M52 13 C102 6, 152 6, 198 11 C152 9, 102 10, 52 13 Z" fill="#ffffff"/>
@@ -410,7 +414,7 @@
           <path d="M46 27 Q50 30 54 27" />
         </svg>
 
-        <!-- Rocking Rolling Pin & Basil Leaf Bottom Left -->
+        <!-- Rocking Rolling Pin Bottom Left -->
         <svg class="rolling-pin-rock absolute bottom-12 left-4 sm:left-12 w-28 h-28 text-brand-green/[0.065]" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
           <rect x="26" y="48" width="68" height="24" rx="5" />
           <path d="M26 56 H14 A4 4 0 0 0 14 64 H26" />
@@ -592,7 +596,7 @@
          ABOUT LENA'S PIZZA SECTION (2-column storefront + story)
          ========================================================= -->
     <section id="about" class="parchment-bg relative overflow-hidden py-14 sm:py-20">
-      <!-- Subtle Floating Basil & Pizza Slice Watermark -->
+      <!-- Subtle Floating Pizza Slice Watermark -->
       <div class="pointer-events-none select-none absolute inset-0 overflow-hidden" aria-hidden="true">
         <svg class="pizza-slice-float absolute top-8 right-6 w-28 h-28 text-brand-green/[0.06]" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
           <path d="M50 12 L84 78 Q50 90 16 78 Z" />
@@ -616,7 +620,7 @@
                 class="w-full h-72 sm:h-80 object-cover transition-transform duration-500 group-hover:scale-105"
                 loading="lazy"
               />
-              <!-- Signature Forest Green Awning Header Overlay echoing image_26a729 & image_26a821 -->
+              <!-- Signature Forest Green Awning Header Overlay -->
               <div class="absolute top-0 inset-x-0 bg-gradient-to-b from-brand-green via-brand-green/95 to-brand-greenDark py-3 px-5 shadow-md border-b-2 border-white/80 flex items-center justify-between">
                 <span class="font-display italic font-extrabold text-white text-xl sm:text-2xl tracking-wide drop-shadow-xs">
                   Lena’s Pizza
@@ -940,55 +944,7 @@
         peelEls.forEach(el => observer.observe(el));
       }
 
-      // 4. Strict Scroll Boundary Lock (Prevents Top & Bottom Rubber-Band Overscroll)
-      let touchStartY = 0;
-      let touchStartX = 0;
-
-      window.addEventListener('touchstart', (e) => {
-        if (e.touches.length === 1) {
-          touchStartY = e.touches[0].clientY;
-          touchStartX = e.touches[0].clientX;
-        }
-      }, { passive: true });
-      // 4. Touch-Only iOS Safari Scroll Boundary Lock (Prevents Top & Bottom Rubber-Band Overscroll on Mobile)
-      let touchStartY = 0;
-      let touchStartX = 0;
-
-      document.addEventListener('touchstart', (e) => {
-        if (e.touches.length === 1) {
-          touchStartY = e.touches[0].clientY;
-          touchStartX = e.touches[0].clientX;
-        }
-      }, { passive: true });
-
-      document.addEventListener('touchmove', (e) => {
-        if (e.touches.length !== 1) return;
-
-        const currentY = e.touches[0].clientY;
-        const currentX = e.touches[0].clientX;
-        const deltaY = currentY - touchStartY;
-        const deltaX = currentX - touchStartX;
-
-        // Block any accidental horizontal swipe drift
-        if (Math.abs(deltaX) > Math.abs(deltaY) && Math.abs(deltaX) > 10) {
-          e.preventDefault();
-          return;
-        }
-
-        const scrollTop = window.scrollY || document.documentElement.scrollTop || document.body.scrollTop || 0;
-        const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-
-        // At very top pulling down -> lock scroll boundary
-        if (scrollTop <= 0 && deltaY > 0) {
-          e.preventDefault();
-        }
-        // At very bottom pulling up -> lock scroll boundary
-        else if (scrollTop >= maxScroll - 1 && deltaY < 0) {
-          e.preventDefault();
-        }
-      }, { passive: false });
-
-      // 5. Active Nav Link Indicator on Scroll
+      // 4. Active Nav Link Indicator on Scroll
       const sections = document.querySelectorAll('section[id], footer[id]');
       const navLinks = document.querySelectorAll('.nav-link');
 
