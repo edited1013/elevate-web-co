@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lena's Pizza | Great Food. Local Flavor. — Jamestown, NY</title>
+  <meta name="description" content="Lena's Pizza in Jamestown, NY. Great Food. Local Flavor. Serving fresh Pizza, Subs, Wings & More! Call 716-484-0600 to order." />
+
+  <!-- Google Fonts matching the classic serif italic & clean sans typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,500;1,600;1,700&family=Playfair+Display:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              green: '#1b5e36',
+              greenHover: '#247344',
+              greenDark: '#124225',
+              greenSoft: '#e8f3ec',
+              cream: '#faf7f2',
+              creamDark: '#f2ece1',
+              espresso: '#1c1714',
+              espressoDeep: '#15110f',
+            }
+          },
+          fontFamily: {
+            display: ['"Playfair Display"', 'Georgia', 'serif'],
+            serifItalic: ['"Lora"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Strict overflow & overscroll boundary lock (zero bounce at top/bottom or sides) */
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+      overscroll-behavior-y: none;
+      overscroll-behavior-x: none;
+      background-color: #faf7f2;
+      color: #241e1a;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* Warm parchment background */
+    .parchment-bg {
+      background-color: #faf7f2;
+    }
+
+    /* Hero layered dark vignette matching the moody reference photo */
+    .hero-overlay {
+      background: linear-gradient(
+        95deg,
+        rgba(18, 14, 11, 0.92) 0%,
+        rgba(22, 17, 13, 0.78) 42%,
+        rgba(22, 17, 13, 0.28) 76%,
+        rgba(22, 17, 13, 0.45) 100%
+      );
+    }
+
+    @media (max-width: 768px) {
+      .hero-overlay {
+        background: linear-gradient(
+          180deg,
+          rgba(18, 14, 11, 0.88) 0%,
+          rgba(22, 17, 13, 0.76) 55%,
+          rgba(22, 17, 13, 0.65) 100%
+        );
+      }
+    }
+
+    /* Forest Green & White Checkered Tablecloth Border */
+    .green-checkerboard {
+      height: 22px;
+      width: 100%;
+      background-color: #ffffff;
+      background-image:
+        linear-gradient(45deg, #1b5e36 25%, transparent 25%),
+        linear-gradient(-45deg, #1b5e36 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #1b5e36 75%),
+        linear-gradient(-45deg, transparent 75%, #1b5e36 75%);
+      background-size: 22px 22px;
+      background-position: 0 0, 0 11px, 11px -11px, -11px 0;
+    }
+
+    /* =========================================================
+       PIZZA-THEMED MOTION ANIMATIONS (Zero Opacity Fade-Ins)
+       Every element remains at 100% crisp opacity at all times
+       ========================================================= */
+    @keyframes pizzaSpinSlow {
+      0% {
+        transform: rotate(0deg);
+      }
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes pizzaSpinReverse {
+      0% {
+        transform: rotate(360deg);
+      }
+      100% {
+        transform: rotate(0deg);
+      }
+    }
+
+    @keyframes pizzaSliceFloat {
+      0%, 100% {
+        transform: translateY(0px) rotate(-6deg);
+      }
+      50% {
+        transform: translateY(-9px) rotate(6deg);
+      }
+    }
+
+    @keyframes rollingPinRock {
+      0%, 100% {
+        transform: translateX(-5px) rotate(-4deg);
+      }
+      50% {
+        transform: translateX(5px) rotate(4deg);
+      }
+    }
+
+    @keyframes pizzaPeelSlide {
+      0% {
+        transform: translate3d(-18px, 8px, 0) rotate(-1.2deg);
+      }
+      100% {
+        transform: translate3d(0, 0, 0) rotate(0deg);
+      }
+    }
+
+    .pizza-spin-slow {
+      animation: pizzaSpinSlow 48s linear infinite;
+      transform-origin: center;
+    }
+
+    .pizza-spin-reverse {
+      animation: pizzaSpinReverse 60s linear infinite;
+      transform-origin: center;
+    }
+
+    .pizza-slice-float {
+      animation: pizzaSliceFloat 7s ease-in-out infinite;
+      transform-origin: center;
+    }
+
+    .rolling-pin-rock {
+      animation: rollingPinRock 8s ease-in-out infinite;
+      transform-origin: center;
+    }
+
+    /* Pizza Peel Slide & Settle (100% opacity, purely geometric glide) */
+    .peel-motion {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) rotate(0deg);
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .peel-motion.peel-in {
+      animation: pizzaPeelSlide 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    /* Custom text shadow for the bold white hero title */
+    .hero-title-shadow {
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.65);
+    }
+
+    /* Menu Favorite Card warm-oven lift & subtle slice tilt */
+    .fav-card {
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .fav-card:hover {
+      transform: translateY(-4px) rotate(-0.8deg);
+    }
+    .fav-card img {
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .fav-card:hover img {
+      transform: scale(1.07) rotate(1.2deg);
+    }
+
+    /* Menu item peel slide on category switch */
+    .menu-card-item {
+      animation: pizzaPeelSlide 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .menu-card-item:hover {
+      transform: translateY(-3px) rotate(-0.35deg);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-brand-green selection:text-white">
+
+  <!-- =========================================================
+       TOP NAVIGATION BAR (Solid Forest Green matching branding)
+       ========================================================= -->
+  <header id="top-nav" class="sticky top-0 z-50 bg-brand-green text-white shadow-md transition-all duration-300">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+
+        <!-- Left: Authentic Lena's Pizza Emblem SVG (Green script with white outline & Pizza Chef Mascot) -->
+        <a href="#home" class="flex items-center gap-2.5 group focus:outline-none" aria-label="Lena's Pizza Home">
+          <svg class="h-12 sm:h-14 w-auto transition-transform duration-300 group-hover:scale-105" viewBox="0 0 250 92" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Lena's Pizza Logo with Chef Mascot">
+            <!-- White sticker outline backdrop -->
+            <text x="8" y="42" font-family="'Playfair Display', Georgia, serif" font-style="italic" font-weight="900" font-size="37" fill="#ffffff" stroke="#ffffff" stroke-width="5" stroke-linejoin="round">Lena’s</text>
+            <text x="34" y="76" font-family="'Playfair Display', Georgia, serif" font-style="italic" font-weight="900" font-size="37" fill="#ffffff" stroke="#ffffff" stroke-width="5" stroke-linejoin="round">Pizza</text>
+            <!-- Forest Green script fill -->
+            <text x="8" y="42" font-family="'Playfair Display', Georgia, serif" font-style="italic" font-weight="900" font-size="37" fill="#144728">Lena’s</text>
+            <text x="34" y="76" font-family="'Playfair Display', Georgia, serif" font-style="italic" font-weight="900" font-size="37" fill="#144728">Pizza</text>
+
+            <!-- Retro Cartoon Pizza Chef Mascot holding steaming pizza tray (from image_26a821.jpg) -->
+            <g transform="translate(158, 6)">
+              <!-- White outline silhouette -->
+              <path d="M22 14 C16 14 14 20 18 24 C14 27 14 34 19 36 L14 62 L23 64 L22 76 L31 76 L32 64 L41 63 L43 74 L51 71 L47 60 C52 54 53 42 49 34 L68 29 C73 28 74 23 68 22 L47 25 C46 21 43 18 39 17 C42 12 38 6 31 6 C25 6 21 10 22 14 Z" fill="#ffffff" stroke="#ffffff" stroke-width="4" stroke-linejoin="round"/>
+              <!-- Chef Hat -->
+              <path d="M23 15 C19 13 20 7 26 7 C28 5 34 5 36 8 C41 8 42 14 37 16 Z" fill="#144728"/>
+              <!-- Chef Face & Mustache -->
+              <circle cx="30" cy="22" r="6" fill="#ffffff" stroke="#144728" stroke-width="1.8"/>
+              <circle cx="28" cy="21" r="1" fill="#144728"/>
+              <circle cx="32" cy="21" r="1" fill="#144728"/>
+              <path d="M26 24 Q30 26.5 34 24" stroke="#144728" stroke-width="1.6" stroke-linecap="round"/>
+              <!-- Raised left arm cheering -->
+              <path d="M21 31 Q12 24 14 15" stroke="#144728" stroke-width="4.5" stroke-linecap="round"/>
+              <circle cx="14" cy="14" r="3.2" fill="#ffffff" stroke="#144728" stroke-width="1.6"/>
+              <!-- Chef Apron & Tunic -->
+              <path d="M21 30 L40 30 L45 59 L17 59 Z" fill="#144728"/>
+              <path d="M26 30 L30 35 L34 30" stroke="#ffffff" stroke-width="1.5" fill="none"/>
+              <!-- Arm holding steaming pizza tray -->
+              <path d="M39 34 L56 29" stroke="#144728" stroke-width="4" stroke-linecap="round"/>
+              <ellipse cx="58" cy="27" rx="14" ry="3.2" fill="#144728" stroke="#ffffff" stroke-width="1.2"/>
+              <!-- Steam wisps above pizza -->
+              <path d="M52 21 Q50 16 53 12 M59 20 Q57 14 60 10 M65 21 Q63 16 66 12" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round"/>
+              <!-- Legs -->
+              <path d="M25 59 L25 74 L30 74 M37 59 L42 72 L47 70" stroke="#144728" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+          </svg>
+        </a>
+
+        <!-- Center: Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center space-x-8 text-xs lg:text-sm font-semibold tracking-wider uppercase" aria-label="Primary Navigation">
+          <a href="#home" class="nav-link relative py-1 text-white hover:text-brand-cream transition-colors">
+            Home
+            <span class="nav-indicator absolute bottom-0 left-0 w-full h-0.5 bg-white rounded-full transition-transform duration-300 scale-x-100"></span>
+          </a>
+          <a href="#menu" class="nav-link relative py-1 text-white/90 hover:text-white transition-colors">
+            Menu
+            <span class="nav-indicator absolute bottom-0 left-0 w-full h-0.5 bg-white rounded-full transition-transform duration-300 scale-x-0"></span>
+          </a>
+          <a href="#about" class="nav-link relative py-1 text-white/90 hover:text-white transition-colors">
+            About
+            <span class="nav-indicator absolute bottom-0 left-0 w-full h-0.5 bg-white rounded-full transition-transform duration-300 scale-x-0"></span>
+          </a>
+          <a href="#contact" class="nav-link relative py-1 text-white/90 hover:text-white transition-colors">
+            Contact
+            <span class="nav-indicator absolute bottom-0 left-0 w-full h-0.5 bg-white rounded-full transition-transform duration-300 scale-x-0"></span>
+          </a>
+        </nav>
+
+        <!-- Right: Order Now Phone Pill CTA & Mobile Menu Toggle -->
+        <div class="flex items-center gap-3">
+          <a href="tel:7164840600"
+             class="inline-flex items-center gap-2 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full border-2 border-white/90 bg-brand-greenDark/40 hover:bg-white hover:text-brand-green text-white text-xs sm:text-sm font-bold tracking-wider uppercase transition-all duration-200 shadow-sm active:scale-95">
+            <!-- Phone SVG icon -->
+            <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.07 21 3 13.93 3 5a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z"/>
+            </svg>
+            <span>Order Now</span>
+          </a>
+
+          <!-- Mobile Hamburger Button -->
+          <button id="mobile-menu-btn" type="button" class="md:hidden p-2 rounded-lg text-white hover:bg-brand-greenDark focus:outline-none focus:ring-2 focus:ring-white" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Toggle Menu">
+            <svg id="icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-drawer" class="hidden md:hidden bg-brand-greenDark border-t border-white/15 px-4 pt-3 pb-5 space-y-2">
+      <a href="#home" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-white font-semibold uppercase tracking-wider text-sm hover:bg-brand-green">Home</a>
+      <a href="#menu" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-white font-semibold uppercase tracking-wider text-sm hover:bg-brand-green">Menu</a>
+      <a href="#about" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-white font-semibold uppercase tracking-wider text-sm hover:bg-brand-green">About</a>
+      <a href="#contact" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-white font-semibold uppercase tracking-wider text-sm hover:bg-brand-green">Contact</a>
+      <div class="pt-2 border-t border-white/15 flex items-center justify-between px-3 text-xs text-white/85">
+        <span>Jamestown, NY</span>
+        <a href="tel:7164840600" class="font-bold text-white underline">716-484-0600</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- =========================================================
+         HERO SECTION (Full-bleed pizza cheese-pull + green wave)
+         ========================================================= -->
+    <section id="home" class="relative overflow-hidden bg-brand-espresso">
+      <!-- Real free-to-use high-res pepperoni pizza cheese pull photo -->
+      <img
+        src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1920&q=85"
+        alt="Hot melted pepperoni pizza slice with stretchy cheese at Lena's Pizza"
+        class="absolute inset-0 w-full h-full object-cover object-center scale-105"
+      />
+      <!-- Dark atmospheric gradient overlay -->
+      <div class="hero-overlay absolute inset-0"></div>
+
+      <!-- Hero Content Container -->
+      <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-28 sm:pt-20 sm:pb-36 md:pt-24 md:pb-44">
+        <div class="max-w-xl text-center md:text-left mx-auto md:mx-0">
+
+          <!-- Large Classic Script Title matching reference -->
+          <div class="inline-block mb-3">
+            <h1 class="font-display italic font-black text-white text-5xl sm:text-6xl md:text-7xl leading-[0.95] tracking-tight hero-title-shadow">
+              Lena’s
+              <span class="block sm:pl-14 mt-1">Pizza</span>
+            </h1>
+            <!-- Signature curved green & white swoosh under Lena's Pizza (replacing red/green) -->
+            <svg class="w-56 sm:w-64 h-5 mx-auto md:mx-0 mt-1" viewBox="0 0 260 22" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M4 16 C65 4, 130 4, 185 11 C130 9, 68 11, 4 16 Z" fill="#247344"/>
+              <path d="M52 13 C102 6, 152 6, 198 11 C152 9, 102 10, 52 13 Z" fill="#ffffff"/>
+              <path d="M110 15 C162 9, 212 9, 256 14 C212 13, 162 13, 110 15 Z" fill="#1b5e36"/>
+            </svg>
+          </div>
+
+          <!-- Tagline & Subtitle -->
+          <p class="font-serifItalic italic font-semibold text-white text-2xl sm:text-3xl mt-2 drop-shadow">
+            Great Food. Local Flavor.
+          </p>
+          <p class="text-white/95 text-base sm:text-lg font-medium tracking-wide mt-1.5 drop-shadow">
+            Pizza, Subs, Wings &amp; More!
+          </p>
+
+          <!-- Primary Green Pill CTA Button -->
+          <div class="mt-7 flex flex-col sm:flex-row items-center justify-center md:justify-start gap-3.5">
+            <a href="#menu"
+               class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-brand-green hover:bg-brand-greenHover text-white font-bold text-sm sm:text-base tracking-wider uppercase border-2 border-white/85 shadow-lg hover:shadow-xl transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0">
+              <span>View Our Menu</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+            </a>
+            <a href="tel:7164840600"
+               class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-black/45 hover:bg-black/65 text-white font-semibold text-sm sm:text-base border border-white/40 backdrop-blur-xs transition-all duration-200">
+              <span>Call 716-484-0600</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Curved Layered Wave Transition (Forest Green & White ribbon matching reference) -->
+      <div class="absolute bottom-0 left-0 right-0 w-full overflow-hidden leading-none pointer-events-none z-20">
+        <svg class="relative block w-full h-12 sm:h-16 md:h-20" viewBox="0 0 1440 110" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Back deep forest green wave -->
+          <path d="M0,25 C340,95 680,105 1440,22 L1440,110 L0,110 Z" fill="#144728"/>
+          <!-- Middle bright white ribbon wave -->
+          <path d="M0,40 C360,104 720,108 1440,36 L1440,110 L0,110 Z" fill="#ffffff"/>
+          <!-- Accent vibrant forest green stripe -->
+          <path d="M0,50 C380,108 750,110 1440,46 L1440,110 L0,110 Z" fill="#1b5e36"/>
+          <!-- Foreground warm parchment cream page fill -->
+          <path d="M0,62 C400,112 780,112 1440,58 L1440,110 L0,110 Z" fill="#faf7f2"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         OUR MENU FAVORITES & INTERACTIVE MENU SECTION
+         ========================================================= -->
+    <section id="menu" class="parchment-bg relative overflow-hidden pt-8 pb-16 sm:pt-12 sm:pb-20">
+      <!-- Floating & Gently Spinning Pizza Line-Art Motifs -->
+      <div class="pointer-events-none select-none absolute inset-0 overflow-hidden" aria-hidden="true">
+        <!-- Spinning Full Pizza Wheel Top Left -->
+        <svg class="pizza-spin-slow absolute -top-6 -left-8 w-36 h-36 sm:w-44 sm:h-44 text-brand-green/[0.065]" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.6">
+          <circle cx="60" cy="60" r="52" />
+          <circle cx="60" cy="60" r="44" />
+          <line x1="60" y1="8" x2="60" y2="112" />
+          <line x1="8" y1="60" x2="112" y2="60" />
+          <line x1="23" y1="23" x2="97" y2="97" />
+          <line x1="97" y1="23" x2="23" y2="97" />
+          <circle cx="46" cy="34" r="5" />
+          <circle cx="76" cy="36" r="5" />
+          <circle cx="84" cy="68" r="5" />
+          <circle cx="68" cy="86" r="5" />
+          <circle cx="38" cy="78" r="5" />
+          <circle cx="33" cy="50" r="5" />
+        </svg>
+
+        <!-- Floating Pizza Slice Top Right -->
+        <svg class="pizza-slice-float absolute top-10 right-4 sm:right-10 w-24 h-24 sm:w-32 sm:h-32 text-brand-green/[0.075]" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M50 12 L84 78 Q50 90 16 78 Z" />
+          <path d="M21 71 Q50 81 79 71" />
+          <circle cx="50" cy="42" r="5.5" />
+          <circle cx="38" cy="61" r="5.5" />
+          <circle cx="62" cy="59" r="5.5" />
+          <path d="M46 27 Q50 30 54 27" />
+        </svg>
+
+        <!-- Rocking Rolling Pin & Basil Leaf Bottom Left -->
+        <svg class="rolling-pin-rock absolute bottom-12 left-4 sm:left-12 w-28 h-28 text-brand-green/[0.065]" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="26" y="48" width="68" height="24" rx="5" />
+          <path d="M26 56 H14 A4 4 0 0 0 14 64 H26" />
+          <path d="M94 56 H106 A4 4 0 0 1 106 64 H94" />
+        </svg>
+
+        <!-- Reverse Spinning Pizza Wheel Bottom Right -->
+        <svg class="pizza-spin-reverse absolute -bottom-10 -right-10 w-40 h-40 sm:w-48 sm:h-48 text-brand-green/[0.06]" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="60" cy="60" r="52" />
+          <circle cx="60" cy="60" r="44" />
+          <line x1="60" y1="8" x2="60" y2="112" />
+          <line x1="8" y1="60" x2="112" y2="60" />
+          <line x1="23" y1="23" x2="97" y2="97" />
+          <line x1="97" y1="23" x2="23" y2="97" />
+          <circle cx="48" cy="32" r="4.5" />
+          <circle cx="75" cy="46" r="4.5" />
+          <circle cx="52" cy="84" r="4.5" />
+          <circle cx="35" cy="65" r="4.5" />
+        </svg>
+      </div>
+
+      <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- Section Heading flanked by forest green horizontal lines -->
+        <div class="peel-motion flex items-center justify-center gap-4 sm:gap-6 mb-10 sm:mb-12">
+          <span class="h-[2px] w-12 sm:w-28 bg-brand-green/60 rounded-full"></span>
+          <h2 class="font-serifItalic italic font-bold text-3xl sm:text-4xl md:text-[42px] text-brand-green text-center leading-tight">
+            Our Menu Favorites
+          </h2>
+          <span class="h-[2px] w-12 sm:w-28 bg-brand-green/60 rounded-full"></span>
+        </div>
+
+        <!-- 4-Column Menu Favorites Card Grid (matching reference layout) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-7">
+
+          <!-- Card 1: Pizza -->
+          <button type="button" data-category="pizza"
+                  class="fav-card menu-cat-trigger peel-motion group text-center focus:outline-none">
+            <div class="relative aspect-[4/3] w-full rounded-xl overflow-hidden shadow-md border-2 border-brand-green/35 group-hover:border-brand-green transition-all duration-300 bg-stone-200">
+              <img
+                src="https://images.unsplash.com/photo-1628840042765-356cda07504e?auto=format&fit=crop&w=800&q=80"
+                alt="Fresh baked pepperoni pizza with golden crust"
+                class="w-full h-full object-cover"
+                loading="lazy"
+              />
+              <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/55 to-transparent py-2.5 flex items-end justify-center translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                <span class="px-3 py-1 rounded-full bg-brand-green text-white text-xs font-semibold tracking-wide shadow">Explore Pizza</span>
+              </div>
+            </div>
+            <h3 class="mt-3.5 font-serifItalic italic font-bold text-2xl text-stone-900 group-hover:text-brand-green transition-colors">
+              Pizza
+            </h3>
+          </button>
+
+          <!-- Card 2: Subs -->
+          <button type="button" data-category="subs"
+                  class="fav-card menu-cat-trigger peel-motion group text-center focus:outline-none" style="animation-delay: 60ms;">
+            <div class="relative aspect-[4/3] w-full rounded-xl overflow-hidden shadow-md border-2 border-transparent group-hover:border-brand-green transition-all duration-300 bg-stone-200">
+              <img
+                src="https://images.unsplash.com/photo-1619096252214-ef06c45683e3?auto=format&fit=crop&w=800&q=80"
+                alt="Hearty toasted Italian and meatball subs with melted cheese"
+                class="w-full h-full object-cover"
+                loading="lazy"
+              />
+              <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/55 to-transparent py-2.5 flex items-end justify-center translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                <span class="px-3 py-1 rounded-full bg-brand-green text-white text-xs font-semibold tracking-wide shadow">Explore Subs</span>
+              </div>
+            </div>
+            <h3 class="mt-3.5 font-serifItalic italic font-bold text-2xl text-stone-900 group-hover:text-brand-green transition-colors">
+              Subs
+            </h3>
+          </button>
+
+          <!-- Card 3: Wings -->
+          <button type="button" data-category="wings"
+                  class="fav-card menu-cat-trigger peel-motion group text-center focus:outline-none" style="animation-delay: 120ms;">
+            <div class="relative aspect-[4/3] w-full rounded-xl overflow-hidden shadow-md border-2 border-transparent group-hover:border-brand-green transition-all duration-300 bg-stone-200">
+              <img
+                src="https://images.unsplash.com/photo-1567620832903-9fc6debc209f?auto=format&fit=crop&w=800&q=80"
+                alt="Crispy sauced chicken wings served with creamy dipping sauce"
+                class="w-full h-full object-cover"
+                loading="lazy"
+              />
+              <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/55 to-transparent py-2.5 flex items-end justify-center translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                <span class="px-3 py-1 rounded-full bg-brand-green text-white text-xs font-semibold tracking-wide shadow">Explore Wings</span>
+              </div>
+            </div>
+            <h3 class="mt-3.5 font-serifItalic italic font-bold text-2xl text-stone-900 group-hover:text-brand-green transition-colors">
+              Wings
+            </h3>
+          </button>
+
+          <!-- Card 4: & More! -->
+          <button type="button" data-category="more"
+                  class="fav-card menu-cat-trigger peel-motion group text-center focus:outline-none" style="animation-delay: 180ms;">
+            <div class="relative aspect-[4/3] w-full rounded-xl overflow-hidden shadow-md border-2 border-transparent group-hover:border-brand-green transition-all duration-300 bg-stone-200">
+              <img
+                src="https://images.unsplash.com/photo-1619535860434-ba1d8fa12536?auto=format&fit=crop&w=800&q=80"
+                alt="Warm cheesy garlic breadsticks with marinara dipping sauce"
+                class="w-full h-full object-cover"
+                loading="lazy"
+              />
+              <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/55 to-transparent py-2.5 flex items-end justify-center translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                <span class="px-3 py-1 rounded-full bg-brand-green text-white text-xs font-semibold tracking-wide shadow">Explore Sides</span>
+              </div>
+            </div>
+            <h3 class="mt-3.5 font-serifItalic italic font-bold text-2xl text-stone-900 group-hover:text-brand-green transition-colors">
+              &amp; More!
+            </h3>
+          </button>
+
+        </div>
+
+        <!-- =========================================================
+             INTERACTIVE FULL MENU EXPLORER (Clean Tabbed Showcase)
+             ========================================================= -->
+        <div id="menu-explorer" class="peel-motion mt-12 sm:mt-14 bg-white/95 rounded-2xl border border-brand-green/20 shadow-sm p-5 sm:p-8">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-stone-200">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-widest text-brand-green">Fresh Made to Order</span>
+              <h3 class="font-serifItalic italic font-bold text-2xl sm:text-3xl text-stone-900 mt-0.5">
+                Browse Our Kitchen Selections
+              </h3>
+            </div>
+
+            <!-- Interactive Category Tabs -->
+            <div class="flex flex-wrap gap-2" role="tablist" aria-label="Menu Categories">
+              <button type="button" role="tab" aria-selected="true" data-tab="pizza"
+                      class="menu-tab px-4 py-2 rounded-full text-sm font-bold transition-all bg-brand-green text-white shadow-xs">
+                Pizza
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-tab="subs"
+                      class="menu-tab px-4 py-2 rounded-full text-sm font-bold transition-all bg-brand-creamDark text-stone-700 hover:bg-brand-green/15 hover:text-brand-green">
+                Subs
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-tab="wings"
+                      class="menu-tab px-4 py-2 rounded-full text-sm font-bold transition-all bg-brand-creamDark text-stone-700 hover:bg-brand-green/15 hover:text-brand-green">
+                Wings
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-tab="more"
+                      class="menu-tab px-4 py-2 rounded-full text-sm font-bold transition-all bg-brand-creamDark text-stone-700 hover:bg-brand-green/15 hover:text-brand-green">
+                &amp; More!
+              </button>
+            </div>
+          </div>
+
+          <!-- Dynamic Menu Grid Container -->
+          <div id="menu-items-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5 mt-6">
+            <!-- Populated cleanly via JS -->
+          </div>
+
+          <!-- Bottom Menu Callout (No invented prices or external links) -->
+          <div class="mt-7 pt-5 border-t border-stone-200 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+            <p class="text-sm text-stone-600">
+              <span class="font-semibold text-stone-800">Custom toppings, sheet pizzas &amp; daily specials available!</span>
+              Ask our team for current menu pricing when placing your order.
+            </p>
+            <a href="tel:7164840600"
+               class="shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-brand-green hover:bg-brand-greenHover text-white text-sm font-bold transition-colors shadow-xs">
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.07 21 3 13.93 3 5a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z"/>
+              </svg>
+              <span>Call to Order: 716-484-0600</span>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Subtle Horizontal Section Divider -->
+    <div class="parchment-bg">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <hr class="border-t border-stone-300/80" />
+      </div>
+    </div>
+
+    <!-- =========================================================
+         ABOUT LENA'S PIZZA SECTION (2-column storefront + story)
+         ========================================================= -->
+    <section id="about" class="parchment-bg relative overflow-hidden py-14 sm:py-20">
+      <!-- Subtle Floating Basil & Pizza Slice Watermark -->
+      <div class="pointer-events-none select-none absolute inset-0 overflow-hidden" aria-hidden="true">
+        <svg class="pizza-slice-float absolute top-8 right-6 w-28 h-28 text-brand-green/[0.06]" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M50 12 L84 78 Q50 90 16 78 Z" />
+          <path d="M21 71 Q50 81 79 71" />
+          <circle cx="50" cy="42" r="5.5" />
+          <circle cx="38" cy="61" r="5.5" />
+          <circle cx="62" cy="59" r="5.5" />
+        </svg>
+      </div>
+
+      <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+
+          <!-- Left Column: Storefront Photo Card with Classic Green Awning Styling -->
+          <div class="peel-motion lg:col-span-6">
+            <div class="relative rounded-2xl overflow-hidden shadow-lg border-4 border-white bg-stone-200 group">
+              <!-- Free-to-use neighborhood brick storefront / pizzeria dining photo -->
+              <img
+                src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1000&q=80"
+                alt="Warm welcoming neighborhood pizzeria storefront and dining room in Jamestown, NY"
+                class="w-full h-72 sm:h-80 object-cover transition-transform duration-500 group-hover:scale-105"
+                loading="lazy"
+              />
+              <!-- Signature Forest Green Awning Header Overlay echoing image_26a729 & image_26a821 -->
+              <div class="absolute top-0 inset-x-0 bg-gradient-to-b from-brand-green via-brand-green/95 to-brand-greenDark py-3 px-5 shadow-md border-b-2 border-white/80 flex items-center justify-between">
+                <span class="font-display italic font-extrabold text-white text-xl sm:text-2xl tracking-wide drop-shadow-xs">
+                  Lena’s Pizza
+                </span>
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/15 border border-white/40 text-white text-xs font-semibold tracking-wider uppercase">
+                  <span class="w-2 h-2 rounded-full bg-emerald-300"></span>
+                  Jamestown, NY
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Community Story & Forest Green Callout -->
+          <div class="peel-motion lg:col-span-6 text-center lg:text-left">
+            <h2 class="font-serifItalic italic font-bold text-3xl sm:text-4xl md:text-[42px] text-brand-green leading-tight">
+              About Lena’s Pizza
+            </h2>
+            <div class="h-[2px] w-44 sm:w-56 bg-brand-green/65 rounded-full mt-2.5 mb-6 mx-auto lg:mx-0"></div>
+
+            <p class="text-stone-800 text-base sm:text-lg leading-relaxed font-normal">
+              At Lena’s Pizza, we’re all about <strong class="font-bold text-stone-950">good food, great service,</strong> and making our community feel at home. Whether you’re craving a slice, a hearty sub, or some wings to share, we’ve got you covered with fresh ingredients and homemade flavor.
+            </p>
+
+            <!-- Italic Forest Green Callout Line with subtle curved underline -->
+            <div class="mt-6 inline-block">
+              <p class="font-serifItalic italic font-bold text-xl sm:text-2xl text-brand-green">
+                Dine in, take out, or order today!
+              </p>
+              <svg class="w-48 sm:w-56 h-3 mt-1 mx-auto lg:ml-12" viewBox="0 0 220 12" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M2 9 C70 2, 145 2, 218 8 C145 6, 70 6, 2 9 Z" fill="#1b5e36"/>
+              </svg>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       CONTACT & FOOTER SECTION (Dark Espresso + Green Checkers)
+       ========================================================= -->
+  <footer id="contact" class="bg-brand-espresso text-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-14">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-0 items-center text-center">
+
+        <!-- Column 1: Our Location -->
+        <div class="peel-motion flex flex-col items-center px-4">
+          <div class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center mb-2.5 text-white">
+            <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z"/>
+            </svg>
+          </div>
+          <h3 class="font-serifItalic italic font-bold text-2xl text-white">Our Location</h3>
+          <p class="text-white/95 font-medium text-base mt-1">Jamestown, NY</p>
+          <p class="text-white/65 text-xs mt-1">[Street Address Placeholder • Jamestown, NY]</p>
+        </div>
+
+        <!-- Column 2: Hours (with vertical dividers on desktop matching reference) -->
+        <div class="peel-motion flex flex-col items-center px-4 md:border-x md:border-white/20 py-2">
+          <div class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center mb-2.5 text-white">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 2" />
+            </svg>
+          </div>
+          <h3 class="font-serifItalic italic font-bold text-2xl text-white">Hours</h3>
+          <p class="text-white/90 text-sm sm:text-base mt-1">Mon – Sat: 11AM – 10PM</p>
+          <p class="text-white/90 text-sm sm:text-base">Sun: 12PM – 9PM</p>
+        </div>
+
+        <!-- Column 3: Call Us Today! Green Pill CTA -->
+        <div class="peel-motion flex flex-col items-center justify-center px-4">
+          <a href="tel:7164840600"
+             class="inline-flex items-center justify-center gap-3 px-7 py-3.5 rounded-full bg-brand-green hover:bg-brand-greenHover text-white font-bold text-base sm:text-lg border-2 border-white/85 shadow-lg hover:shadow-xl transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0">
+            <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.07 21 3 13.93 3 5a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z"/>
+            </svg>
+            <span>Call Us Today!</span>
+          </a>
+          <a href="tel:7164840600" class="mt-2.5 text-sm font-semibold tracking-wider text-white/85 hover:text-white transition-colors">
+            716-484-0600
+          </a>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Classic Pizzeria Checkered Tablecloth Border in Forest Green & White -->
+    <div class="green-checkerboard" role="presentation" aria-hidden="true"></div>
+
+    <!-- Bottom Copyright & Location Strip -->
+    <div class="bg-brand-espressoDeep py-5 px-4">
+      <div class="max-w-4xl mx-auto flex items-center justify-center gap-4 text-xs sm:text-sm text-white/80">
+        <span class="hidden sm:block h-px w-24 bg-white/25"></span>
+        <p class="text-center tracking-wide">
+          Lena’s Pizza <span class="mx-1.5 text-brand-greenHover">•</span> Jamestown, NY <span class="mx-1.5 text-brand-greenHover">•</span>
+          <a href="tel:7164840600" class="hover:text-white underline decoration-white/40">716-484-0600</a>
+        </p>
+        <span class="hidden sm:block h-px w-24 bg-white/25"></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       INTERACTIVE FUNCTIONALITY SCRIPT
+       ========================================================= -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Menu Data (Strictly NO invented prices — uses clear placeholder pricing notes)
+      const menuData = {
+        pizza: [
+          {
+            name: "Classic Cheese & Pepperoni Pizza",
+            badge: "House Favorite",
+            desc: "Hand-stretched dough baked golden brown with our signature seasoned tomato sauce, whole-milk mozzarella, and crispy cup-and-char pepperoni.",
+            priceNote: "Available by the Slice, Round, or Party Sheet • Call for Pricing"
+          },
+          {
+            name: "Lena’s Supreme Works Pizza",
+            badge: "Loaded",
+            desc: "Topped generously with pepperoni, Italian sausage, fresh mushrooms, sweet green peppers, onions, and black olives over bubbling mozzarella.",
+            priceNote: "Available in Medium, Large & Sheet • Call for Pricing"
+          },
+          {
+            name: "White Garlic & Ricotta Pizza",
+            badge: "Specialty",
+            desc: "Roasted garlic butter glaze, creamy seasoned ricotta, mozzarella, provolone, and a sprinkle of Italian herbs on a crisp crust.",
+            priceNote: "Available in Medium, Large & Sheet • Call for Pricing"
+          },
+          {
+            name: "Meat Lovers Pizza",
+            badge: "Hearty",
+            desc: "Stacked with pepperoni, savory sausage, smoky bacon, and seasoned ham with extra mozzarella cheese.",
+            priceNote: "Available in Medium, Large & Sheet • Call for Pricing"
+          }
+        ],
+        subs: [
+          {
+            name: "Homemade Meatball Parmigiana Sub",
+            badge: "Most Popular",
+            desc: "Tender Italian meatballs simmered in rich marinara sauce, smothered in melted provolone and mozzarella on a toasted sub roll.",
+            priceNote: "Half or Whole Sub • Call for Pricing"
+          },
+          {
+            name: "Classic Italian Assorted Sub",
+            badge: "Cold or Toasted",
+            desc: "Capicola, Genoa salami, ham, and provolone topped with shredded lettuce, ripe tomatoes, onions, and zesty Italian dressing.",
+            priceNote: "Half or Whole Sub • Call for Pricing"
+          },
+          {
+            name: "Philly Steak & Cheese Sub",
+            badge: "Hot Off the Grill",
+            desc: "Thinly sliced shaved steak grilled with sautéed onions, green peppers, and mushrooms, finished with melted cheese.",
+            priceNote: "Half or Whole Sub • Call for Pricing"
+          },
+          {
+            name: "Chicken Finger Sub",
+            badge: "Local Classic",
+            desc: "Crispy breaded chicken tenders tossed in your choice of Mild, Medium, Hot, or BBQ sauce with lettuce, tomato, and bleu cheese.",
+            priceNote: "Half or Whole Sub • Call for Pricing"
+          }
+        ],
+        wings: [
+          {
+            name: "Traditional Jumbo Chicken Wings",
+            badge: "Crispy & Sauced",
+            desc: "Fried golden and tossed in your choice of Mild, Medium, Hot, Garlic Parmesan, Honey BBQ, or Sweet Chili sauce. Served with bleu cheese or ranch.",
+            priceNote: "Single, Double, or Party Bucket • Call for Pricing"
+          },
+          {
+            name: "Boneless Chicken Bites",
+            badge: "All White Meat",
+            desc: "Tender all-white-meat boneless wings coated in your favorite signature wing sauce with celery and creamy dipping sauce.",
+            priceNote: "Regular or Large Order • Call for Pricing"
+          },
+          {
+            name: "Garlic Parmesan Specialty Wings",
+            badge: "Staff Pick",
+            desc: "Tossed in roasted garlic butter, grated Parmesan cheese, and cracked black pepper for rich savory flavor.",
+            priceNote: "Single or Double Order • Call for Pricing"
+          },
+          {
+            name: "Pizza & Wing Combo Platter",
+            badge: "Game Day",
+            desc: "Pair a fresh large cheese & pepperoni pizza with a hearty order of jumbo wings—perfect for family dinner or game night.",
+            priceNote: "Ask About Daily Specials • Call 716-484-0600"
+          }
+        ],
+        more: [
+          {
+            name: "Cheesy Garlic Breadsticks",
+            badge: "Fresh Baked",
+            desc: "Warm oven-baked breadsticks brushed with garlic herb butter, topped with melted mozzarella, and served with warm marinara.",
+            priceNote: "Side or Shareable Order • Call for Pricing"
+          },
+          {
+            name: "Stuffed Calzones & Stromboli",
+            badge: "Baked to Order",
+            desc: "Golden folded pizza dough stuffed with ricotta, mozzarella, and your choice of classic pizza fillings, served with marinara.",
+            priceNote: "Regular or Family Size • Call for Pricing"
+          },
+          {
+            name: "Mozzarella Sticks & Fries",
+            badge: "Crispy Sides",
+            desc: "Golden fried mozzarella cheese sticks with marinara sauce, seasoned French fries, and crispy onion rings.",
+            priceNote: "Side Orders • Call for Pricing"
+          },
+          {
+            name: "Fresh Garden & Antipasto Salads",
+            badge: "Crisp & Fresh",
+            desc: "Crisp mixed greens, tomatoes, cucumbers, olives, banana peppers, and Italian meats & cheeses with house dressing.",
+            priceNote: "Small or Large Salad • Call for Pricing"
+          }
+        ]
+      };
+
+      const menuGrid = document.getElementById('menu-items-grid');
+      const tabButtons = document.querySelectorAll('.menu-tab');
+      const cardTriggers = document.querySelectorAll('.menu-cat-trigger');
+
+      function renderMenuCategory(category) {
+        const items = menuData[category] || menuData.pizza;
+        menuGrid.innerHTML = items.map((item, idx) => `
+          <div style="animation-delay: ${idx * 55}ms;" class="menu-card-item p-4 sm:p-5 rounded-xl bg-brand-cream border border-stone-200/90 hover:border-brand-green/50 hover:shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex items-start justify-between gap-3">
+                <h4 class="font-serifItalic italic font-bold text-lg sm:text-xl text-stone-900">${item.name}</h4>
+                <span class="shrink-0 px-2.5 py-0.5 rounded-full bg-brand-greenSoft text-brand-green text-[11px] font-bold uppercase tracking-wider">
+                  ${item.badge}
+                </span>
+              </div>
+              <p class="text-stone-600 text-sm leading-relaxed mt-2">${item.desc}</p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-stone-200/70 flex items-center justify-between text-xs">
+              <span class="font-medium text-stone-500">${item.priceNote}</span>
+              <a href="tel:7164840600" class="font-bold text-brand-green hover:underline">Order &rarr;</a>
+            </div>
+          </div>
+        `).join('');
+
+        // Update active state on tab buttons
+        tabButtons.forEach(btn => {
+          const isActive = btn.dataset.tab === category;
+          btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+          if (isActive) {
+            btn.className = 'menu-tab px-4 py-2 rounded-full text-sm font-bold transition-all bg-brand-green text-white shadow-xs';
+          } else {
+            btn.className = 'menu-tab px-4 py-2 rounded-full text-sm font-bold transition-all bg-brand-creamDark text-stone-700 hover:bg-brand-green/15 hover:text-brand-green';
+          }
+        });
+
+        // Highlight active favorite card border
+        cardTriggers.forEach(card => {
+          const imgBox = card.querySelector('div');
+          if (card.dataset.category === category) {
+            imgBox.classList.remove('border-transparent');
+            imgBox.classList.add('border-brand-green');
+          } else {
+            imgBox.classList.remove('border-brand-green');
+            imgBox.classList.add('border-transparent');
+          }
+        });
+      }
+
+      // Initialize default category
+      renderMenuCategory('pizza');
+
+      // Tab click listeners
+      tabButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          renderMenuCategory(btn.dataset.tab);
+        });
+      });
+
+      // Top 4 Favorite Cards click -> select tab & scroll smoothly to menu explorer
+      cardTriggers.forEach(card => {
+        card.addEventListener('click', () => {
+          const cat = card.dataset.category;
+          renderMenuCategory(cat);
+          const explorer = document.getElementById('menu-explorer');
+          if (explorer) {
+            explorer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
+        });
+      });
+
+      // 2. Mobile Navigation Drawer Toggle
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileDrawer = document.getElementById('mobile-drawer');
+      const iconOpen = document.getElementById('icon-open');
+      const iconClose = document.getElementById('icon-close');
+      const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+      function toggleMobileMenu(forceClose = false) {
+        const isHidden = mobileDrawer.classList.contains('hidden');
+        const shouldOpen = forceClose ? false : isHidden;
+        mobileDrawer.classList.toggle('hidden', !shouldOpen);
+        iconOpen.classList.toggle('hidden', shouldOpen);
+        iconClose.classList.toggle('hidden', !shouldOpen);
+        mobileBtn.setAttribute('aria-expanded', shouldOpen ? 'true' : 'false');
+      }
+
+      mobileBtn.addEventListener('click', () => toggleMobileMenu());
+      mobileLinks.forEach(link => {
+        link.addEventListener('click', () => toggleMobileMenu(true));
+      });
+
+      // 3. Pizza-Peel Geometric Slide & Settle (100% Opacity — Zero Fade-Ins)
+      const peelEls = document.querySelectorAll('.peel-motion');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries, obs) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('peel-in');
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+
+        peelEls.forEach(el => observer.observe(el));
+      }
+
+      // 4. Strict Scroll Boundary Lock (Prevents Top & Bottom Rubber-Band Overscroll)
+      let touchStartY = 0;
+      let touchStartX = 0;
+
+      window.addEventListener('touchstart', (e) => {
+        if (e.touches.length === 1) {
+          touchStartY = e.touches[0].clientY;
+          touchStartX = e.touches[0].clientX;
+        }
+      }, { passive: true });
+
+      window.addEventListener('touchmove', (e) => {
+        if (e.touches.length !== 1) return;
+
+        const currentY = e.touches[0].clientY;
+        const currentX = e.touches[0].clientX;
+        const deltaY = currentY - touchStartY;
+        const deltaX = currentX - touchStartX;
+
+        // Block any accidental horizontal swipe drift
+        if (Math.abs(deltaX) > Math.abs(deltaY) && Math.abs(deltaX) > 10) {
+          e.preventDefault();
+          return;
+        }
+
+        const scrollTop = window.scrollY || document.documentElement.scrollTop || document.body.scrollTop || 0;
+        const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+
+        // At very top pulling down -> lock scroll boundary
+        if (scrollTop <= 0 && deltaY > 0) {
+          e.preventDefault();
+        }
+        // At very bottom pulling up -> lock scroll boundary
+        else if (scrollTop >= maxScroll - 1 && deltaY < 0) {
+          e.preventDefault();
+        }
+      }, { passive: false });
+
+      // Clamp wheel overscroll at exact top and bottom boundaries
+      window.addEventListener('wheel', (e) => {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+        const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+
+        if ((scrollTop <= 0 && e.deltaY < 0) || (scrollTop >= maxScroll - 1 && e.deltaY > 0)) {
+          e.preventDefault();
+        }
+      }, { passive: false });
+
+      // 5. Active Nav Link Indicator on Scroll
+      const sections = document.querySelectorAll('section[id], footer[id]');
+      const navLinks = document.querySelectorAll('.nav-link');
+
+      window.addEventListener('scroll', () => {
+        let current = 'home';
+        const scrollPos = window.scrollY + 140;
+
+        sections.forEach(section => {
+          if (scrollPos >= section.offsetTop) {
+            current = section.getAttribute('id');
+          }
+        });
+
+        navLinks.forEach(link => {
+          const indicator = link.querySelector('.nav-indicator');
+          const href = link.getAttribute('href').replace('#', '');
+          if (href === current) {
+            link.classList.add('text-white');
+            link.classList.remove('text-white/90');
+            if (indicator) indicator.classList.replace('scale-x-0', 'scale-x-100');
+          } else {
+            link.classList.remove('text-white');
+            link.classList.add('text-white/90');
+            if (indicator) indicator.classList.replace('scale-x-100', 'scale-x-0');
+          }
+        });
+      }, { passive: true });
+    });
+  </script>
+</body>
+</html>
