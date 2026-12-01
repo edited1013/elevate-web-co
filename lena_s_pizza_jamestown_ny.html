@@ -40,10 +40,11 @@
   </script>
 
   <style>
-    /* Strict overflow & overscroll boundary lock (zero bounce at top/bottom or sides) */
+    /* Strict horizontal overflow & overscroll boundary lock while allowing smooth vertical scrolling */
     html, body {
       max-width: 100%;
       overflow-x: hidden;
+      overflow-y: auto;
       overscroll-behavior-y: none;
       overscroll-behavior-x: none;
       background-color: #faf7f2;
@@ -949,8 +950,18 @@
           touchStartX = e.touches[0].clientX;
         }
       }, { passive: true });
+      // 4. Touch-Only iOS Safari Scroll Boundary Lock (Prevents Top & Bottom Rubber-Band Overscroll on Mobile)
+      let touchStartY = 0;
+      let touchStartX = 0;
 
-      window.addEventListener('touchmove', (e) => {
+      document.addEventListener('touchstart', (e) => {
+        if (e.touches.length === 1) {
+          touchStartY = e.touches[0].clientY;
+          touchStartX = e.touches[0].clientX;
+        }
+      }, { passive: true });
+
+      document.addEventListener('touchmove', (e) => {
         if (e.touches.length !== 1) return;
 
         const currentY = e.touches[0].clientY;
@@ -973,16 +984,6 @@
         }
         // At very bottom pulling up -> lock scroll boundary
         else if (scrollTop >= maxScroll - 1 && deltaY < 0) {
-          e.preventDefault();
-        }
-      }, { passive: false });
-
-      // Clamp wheel overscroll at exact top and bottom boundaries
-      window.addEventListener('wheel', (e) => {
-        const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
-        const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-
-        if ((scrollTop <= 0 && e.deltaY < 0) || (scrollTop >= maxScroll - 1 && e.deltaY > 0)) {
           e.preventDefault();
         }
       }, { passive: false });
